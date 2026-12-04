@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>$PSI Quantum Lab</title>
-<meta name="description" content="$PSI Quantum Lab: exact quantum simulations you operate in your browser. Double-slit interference, single-qubit control and a Bell inequality test.">
+<title>Psi Quantum Lab</title>
+<meta name="description" content="Psi Quantum Lab: exact quantum simulations you operate in your browser. Double-slit interference, single-qubit control and a Bell inequality test.">
 <meta name="theme-color" content="#0a0b0d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="$PSI Quantum Lab">
+<meta property="og:title" content="Psi Quantum Lab">
 <meta property="og:description" content="Quantum mechanics, running live in your browser.">
 <meta property="og:url" content="https://psiquantumlab.online/">
-<meta property="og:image" content="https://psiquantumlab.online/og.png">
+<meta property="og:image" content="https://psiquantumlab.online/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@psiquantumlab">
-<meta name="twitter:title" content="$PSI Quantum Lab">
+<meta name="twitter:title" content="Psi Quantum Lab">
 <meta name="twitter:description" content="Quantum mechanics, running live in your browser.">
-<meta name="twitter:image" content="https://psiquantumlab.online/og.png">
+<meta name="twitter:image" content="https://psiquantumlab.online/og.png?v=2">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -33,7 +32,7 @@
   --bg:#0a0b0d; --panel:#111316; --screen:#0c0d10; --raise:#16181c;
   --rule:rgba(255,255,255,.08); --rule2:rgba(255,255,255,.15);
   --ink:#f2f3f5; --ink2:#a3a8b2; --ink3:#6f7580;
-  --accent:#4f8cff; --accent-soft:rgba(79,140,255,.16); --down:#e5646d;
+  --accent:#4f8cff; --accent-soft:rgba(79,140,255,.16);
   --display:"Inter Tight","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable Display","Segoe UI",Roboto,sans-serif;
   --text:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
@@ -70,13 +69,12 @@ button,input{font:inherit; color:inherit}
 .btn.ghost:hover{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.3)}
 .btn.sm{height:34px; padding:0 13px; font-size:13.5px; border-radius:8px}
 .btn:disabled{opacity:.45; cursor:default}
-.btn.soon{background:transparent; color:var(--ink3); border-color:var(--rule2); pointer-events:none}
 .arr{transition:transform .15s}
 .btn:hover .arr{transform:translateX(3px)}
 
 /* hero */
 .hero{position:relative; border-bottom:1px solid var(--rule); overflow:hidden}
-.hero-main{position:relative; display:grid; grid-template-columns:minmax(0,590px); align-content:center; row-gap:34px; min-height:min(calc(100svh - 96px - 112px), 740px); padding-block:72px}
+.hero-main{position:relative; display:grid; grid-template-columns:minmax(0,590px); align-content:center; row-gap:34px; min-height:min(calc(100svh - 60px - 112px), 740px); padding-block:72px}
 .hero-copy,.hero-actions{position:relative; z-index:1}
 .hero-fig{position:absolute; top:0; bottom:0; left:36%; right:0; margin:0; -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%); mask-image:linear-gradient(90deg,transparent,#000 24%)}
 .hero-fig canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
@@ -90,13 +88,6 @@ button,input{font:inherit; color:inherit}
 h1{margin:22px 0 20px; font:300 clamp(42px,5vw,66px)/1.03 var(--display); letter-spacing:-.038em; text-wrap:balance}
 .lede{margin:0; max-width:520px; font-size:18px; line-height:1.55; color:var(--ink2)}
 .row{display:flex; flex-wrap:wrap; gap:10px}
-.ca{display:flex; align-items:center; gap:12px; max-width:520px; height:46px; margin-top:16px; padding:0 6px 0 14px; border:1px solid var(--rule); border-radius:10px; background:rgba(12,13,16,.75)}
-.ca > span{flex:none; font-size:13px; color:var(--ink3)}
-.ca code{flex:1; min-width:0; font:13px/20px var(--mono); color:var(--ink2); white-space:nowrap; overflow:hidden}
-.z{font-size:.7em; line-height:0; vertical-align:-.28em; margin-inline:.04em}
-.z::after{content:attr(data-z)}
-.zh{display:inline !important; font-size:0 !important; letter-spacing:0 !important}   /* beats label rules like .kpis span */
-.ca code .a{display:inline-block; max-width:calc(100% - 6ch); overflow:hidden; text-overflow:ellipsis; vertical-align:top}
 .facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--rule); position:relative; z-index:1; background:var(--bg)}
 .fact{padding:22px 24px 24px; border-left:1px solid var(--rule)}
 .fact:first-child{border-left:0; padding-left:0}
@@ -147,7 +138,7 @@ input[type=range]::-moz-range-thumb{width:8px; height:8px; border-radius:50%; ba
 .check{display:inline-flex; align-items:center; gap:8px; height:34px; font-size:13.5px; color:var(--ink2); cursor:pointer}
 .check input{width:15px; height:15px; margin:0; accent-color:var(--accent)}
 .readout{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.2fr); border-top:1px solid var(--rule)}
-.readout > div{padding:14px 18px; border-left:1px solid var(--rule)}
+.readout > div{display:flex; flex-direction:column; justify-content:space-between; padding:14px 18px; border-left:1px solid var(--rule)}   /* values line up even when a label wraps */
 .readout > div:first-child{border-left:0}
 .readout span{display:block; font-size:12.5px; color:var(--ink3)}
 .readout b{font:500 15px var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -229,67 +220,6 @@ input[type=range]::-moz-range-thumb{width:8px; height:8px; border-radius:50%; ba
 @media (max-width:640px){ .bell-cols{grid-template-columns:minmax(0,1fr)} .bcol{border-left:0; border-top:1px solid var(--rule)} .bcol:first-child{border-top:0} }
 @media (max-width:400px){ .bcol{padding:18px 14px} .seg button{padding:0 9px} .mark.qm span{transform:translateX(calc(-100% + 6px))} }
 
-/* ticker */
-.ticker{display:flex; align-items:center; gap:22px; height:36px; padding-inline:var(--gut); border-bottom:1px solid var(--rule); background:#08090b; font-size:12.5px; color:var(--ink3); white-space:nowrap; overflow:hidden}
-.ti{display:inline-flex; align-items:center; gap:7px; flex:none}
-.ticker b{font:500 12.5px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums}
-.ticker .sym{font-weight:600; color:var(--ink)}
-.ticker code{font:12.5px var(--mono); color:var(--ink2)}
-.ticker button{height:24px; padding:0 9px; border:1px solid var(--rule2); border-radius:6px; background:transparent; color:var(--ink); font-size:12px; cursor:pointer}
-.ticker button:hover{background:rgba(255,255,255,.06)}
-#tkPre{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis}
-.ti.end{margin-left:auto}
-.pos{color:var(--accent) !important}
-.neg{color:var(--down) !important}
-@media (max-width:980px){ .ticker .tx{display:none} }
-@media (max-width:640px){ .ticker{gap:14px} .ticker .tc{display:none} }
-
-/* market */
-.market-grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:20px; align-items:start}
-.chart-screen{overflow:hidden}
-.chart-frame{position:absolute; inset:0; display:none; background:var(--screen)}
-.chart-frame iframe{display:block; width:100%; height:100%; border:0}
-.chart-screen.reveal{height:clamp(380px,46vw,470px)}
-.chart-screen.reveal canvas{display:none}
-.chart-screen.reveal .chart-frame{display:block}
-.state{padding:4px 9px; border:1px solid var(--rule2); border-radius:6px; font:12.5px var(--mono); color:var(--ink2); white-space:nowrap; transition:color .3s, border-color .3s}
-.state.up{color:var(--accent); border-color:rgba(79,140,255,.5)}
-.state.down{color:var(--ink); border-color:rgba(255,255,255,.35)}
-.monitor-foot{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; padding:14px 18px}
-.monitor-foot p{flex:1; min-width:200px; margin:0; font-size:14px; color:var(--ink2)}
-.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); margin:0 0 -1px -1px; border-top:1px solid var(--rule)}
-.kpis > div{min-width:0; padding:13px 18px; box-shadow:inset 1px 0 0 var(--rule), inset 0 -1px 0 var(--rule)}
-.kpis span{display:block; font-size:12.5px; color:var(--ink3)}
-.kpis b{font:500 15px var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
-.kpis.two{grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:0}
-.fine{margin:0; padding:14px 18px 16px; font-size:13px; color:var(--ink3)}
-.fine a{color:var(--ink2); text-decoration:underline; text-underline-offset:3px}
-.venues{display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:24px; font-size:14px; color:var(--ink3)}
-@media (max-width:1020px){ .market-grid{grid-template-columns:minmax(0,1fr)} }
-
-/* bag check */
-.bag-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:44px 56px; align-items:center}
-p.body{margin:20px 0 26px; max-width:52ch; font-size:17px; color:var(--ink2)}
-.handle{max-width:360px; margin-bottom:16px}
-.input{display:flex; align-items:center; height:44px; padding:0 12px; border:1px solid var(--rule2); border-radius:9px; background:var(--screen); transition:border-color .15s}
-.input:focus-within{border-color:rgba(79,140,255,.7)}
-.input span{font:15px var(--mono); color:var(--ink3)}
-.input input{flex:1; min-width:0; height:100%; padding:0 0 0 3px; border:0; outline:0; background:transparent; font:15px var(--mono)}
-.hint{margin:14px 0 0; max-width:52ch; font-size:13.5px; color:var(--ink3)}
-.card-screen{border-bottom:0}
-.btn[aria-disabled=true]:not(.soon){opacity:.45; pointer-events:none}
-@media (max-width:1020px){ .bag-grid{grid-template-columns:minmax(0,1fr)} }
-
-/* token */
-.token-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:44px 72px; align-items:center}
-.token-grid .ca{margin:0 0 16px}
-.checks{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 0 0 -1px}
-.checks div{min-width:0; padding:13px 18px; box-shadow:inset 1px 0 0 var(--rule), inset 0 -1px 0 var(--rule)}
-.checks dt{font-size:12.5px; color:var(--ink3)}
-.checks dd{margin:2px 0 0; font:500 15px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-@media (max-width:900px){ .token-grid{grid-template-columns:minmax(0,1fr)} }
-@media (max-width:520px){ .checks{grid-template-columns:minmax(0,1fr)} }
-
 /* footer */
 footer{padding-block:56px 36px}
 .foot{display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:32px 56px}
@@ -306,25 +236,14 @@ footer{padding-block:56px 36px}
 </head>
 <body>
 
-<div class="ticker" id="ticker">
-  <span class="ti"><i class="dot off" id="tkDot"></i><span class="sym" data-cfg="ticker">$PSI</span></span>
-  <span id="tkPre">Launching on pump.fun. The contract address is published here at launch.</span>
-  <span class="ti tk-live" hidden><b id="tkPrice">—</b><b id="tkChg">—</b><span>24h</span></span>
-  <span class="ti tk-live" hidden>MC <b id="tkCap">—</b></span>
-  <span class="ti tk-live tx" hidden>Vol 24h <b id="tkVol">—</b></span>
-  <span class="ti tk-live tx" hidden>Holders <b id="tkHold">—</b></span>
-  <span class="ti end tk-ca tc" hidden>CA <code id="tkCa"></code><button data-copy hidden>Copy</button></span>
-</div>
-
 <header class="nav">
-  <a class="brand" href="#top"><img src="logo.svg" alt=""><span><b data-cfg="ticker">$PSI</b><span class="bn"> Quantum Lab</span></span></a>
-  <nav aria-label="Sections">
-    <a href="#interference">Experiments</a>
-    <a href="#market">Market</a>
-    <a href="#bag">Bag check</a>
-    <a href="#token">Token</a>
+  <a class="brand" href="#top"><img src="logo.svg" alt=""><span><b>Psi</b><span class="bn"> Quantum Lab</span></span></a>
+  <nav aria-label="Experiments">
+    <a href="#interference">Double slit</a>
+    <a href="#qubit">Qubit</a>
+    <a href="#entanglement">Bell test</a>
   </nav>
-  <a class="btn sm" data-buy data-soon="Launching soon"><span>Buy <span data-cfg="ticker">$PSI</span></span></a>
+  <a class="btn sm" href="#interference">Open the lab</a>
 </header>
 
 <main>
@@ -334,7 +253,7 @@ footer{padding-block:56px 36px}
     <div class="hero-copy">
       <span class="live"><i class="dot"></i><span>Lab online: 3 experiments running<span class="lv-x"> in your browser</span></span></span>
       <h1>Quantum mechanics, running live in your browser.</h1>
-      <p class="lede"><span data-cfg="ticker">$PSI</span> Quantum Lab is a set of exact quantum simulations you operate yourself. Send electrons through a double slit, program a qubit, and run the test that proved entanglement is real.</p>
+      <p class="lede">Psi Quantum Lab is a set of exact quantum simulations you operate yourself. Send electrons through a double slit, program a qubit, and run the test that proved entanglement is real.</p>
     </div>
     <figure class="hero-fig" id="heroFig">
       <canvas id="heroCanvas" role="img" aria-label="A detector screen where single electron hits build up vertical interference fringes"></canvas>
@@ -343,17 +262,15 @@ footer{padding-block:56px 36px}
     <div class="hero-actions">
       <div class="row">
         <a class="btn" href="#interference">Open the lab <span class="arr">→</span></a>
-        <a class="btn ghost" data-buy data-soon="Launching soon on pump.fun"><span>Buy <span data-cfg="ticker">$PSI</span></span></a>
-        <a class="btn ghost" data-chart hidden>Chart <span class="arr">↗</span></a>
+        <a class="btn ghost" href="#entanglement">Run a Bell test</a>
       </div>
-      <div class="ca"><span>Contract</span><code data-ca>Published at launch</code><button class="btn sm ghost" data-copy hidden>Copy</button></div>
     </div>
   </div>
   <div class="facts wrap">
     <div class="fact"><b>3</b><span>Live experiments</span></div>
     <div class="fact"><b>2.83</b><span>Bell value. The classical limit is 2</span></div>
     <div class="fact"><b>100%</b><span>Computed on your device</span></div>
-    <div class="fact"><b>0</b><span>Wallet connections required</span></div>
+    <div class="fact"><b>0</b><span>Sign-ups or downloads</span></div>
   </div>
 </section>
 
@@ -495,122 +412,21 @@ footer{padding-block:56px 36px}
   </dl>
 </section>
 
-<!-- ================================ MARKET ================================ -->
-<section class="band wrap" id="market">
-  <div class="head">
-    <div><span class="label">Market</span><h2>The chart stays in superposition until you look.</h2></div>
-    <p>Until it is observed, <span data-cfg="ticker">$PSI</span> is both up and down. Press Observe to collapse it into the live chart. Every market figure on this page is read in your browser from DexScreener and Jupiter, and refreshes every 20 seconds.</p>
-  </div>
-  <div class="market-grid">
-    <div class="panel">
-      <div class="panel-head"><b><span data-cfg="ticker">$PSI</span> / SOL</b><span class="state" id="chartState">(|↑⟩ + |↓⟩)/√2</span></div>
-      <div class="screen chart-screen" id="chartScreen">
-        <canvas id="chart" role="img" aria-label="A price chart in superposition, rising and falling at once until observed"></canvas>
-        <div class="chart-frame" id="chartFrame"></div>
-      </div>
-      <div class="monitor-foot">
-        <button class="btn sm" id="chartObserve">Observe</button>
-        <p id="chartMsg">Both branches are real until you look.</p>
-      </div>
-      <div class="kpis">
-        <div><span>Price</span><b id="mkPrice">—</b></div>
-        <div><span>Market cap</span><b id="mkCap">—</b></div>
-        <div><span>Volume 24h</span><b id="mkVol">—</b></div>
-        <div><span>Change 1h</span><b id="mkH1">—</b></div>
-        <div><span>Change 24h</span><b id="mkH24">—</b></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><b>Order-flow detector</b><span class="status" id="flowStatus"><i class="dot off"></i>Demo</span></div>
-      <div class="screen"><canvas id="flow" role="img" aria-label="Trades pass through a Stern–Gerlach magnet: buys deflect up, sells deflect down"></canvas></div>
-      <div class="kpis two">
-        <div><span>Buys 1h</span><b id="flBuys">—</b></div>
-        <div><span>Sells 1h</span><b id="flSells">—</b></div>
-        <div><span>Traders 1h</span><b id="flTraders">—</b></div>
-        <div><span>Holders</span><b id="flHolders">—</b></div>
-      </div>
-      <p class="fine" id="flowNote">Each dot is one trade: buys deflect up to |↑⟩, sells down to |↓⟩. These trades are simulated until launch.</p>
-    </div>
-  </div>
-  <div class="venues">
-    <span>Trade or track <span data-cfg="ticker">$PSI</span></span>
-    <div class="row">
-      <a class="btn sm ghost" data-venue="pump">pump.fun</a>
-      <a class="btn sm ghost" data-venue="dex">DexScreener</a>
-      <a class="btn sm ghost" data-venue="gmgn">GMGN</a>
-      <a class="btn sm ghost" data-venue="birdeye">Birdeye</a>
-      <a class="btn sm ghost" data-venue="jup">Jupiter</a>
-      <a class="btn sm ghost" data-venue="solscan">Solscan</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================================ BAG CHECK ================================ -->
-<section class="band wrap" id="bag">
-  <div class="bag-grid">
-    <div>
-      <span class="label">Bag check</span>
-      <h2>Your bag is in superposition. Measure it.</h2>
-      <p class="body">Each measurement prepares a random quantum state split between |pump⟩ and |dump⟩, then collapses it to one of the two by the Born rule. Get your card and post it. It's a coin flip with better notation, not a prediction.</p>
-      <label class="field handle"><span class="flabel">X handle for the card (optional)</span>
-        <span class="input"><span>@</span><input id="bagHandle" maxlength="16" autocomplete="off" spellcheck="false" placeholder="yourhandle"></span></label>
-      <div class="row">
-        <button class="btn" id="bagMeasure">Measure my bag</button>
-        <button class="btn ghost" id="bagCopy" disabled>Copy image</button>
-        <button class="btn ghost" id="bagSave" disabled>Download</button>
-        <a class="btn ghost" id="bagPost" aria-disabled="true">Post on X</a>
-      </div>
-      <p class="hint" id="bagHint">X can't attach an image from a link, so copy or download the card first, then paste it into your post.</p>
-    </div>
-    <div class="panel"><div class="screen card-screen"><canvas id="bagCard" role="img" aria-label="Your bag check card"></canvas></div></div>
-  </div>
-</section>
-
-<!-- ================================ TOKEN ================================ -->
-<section class="band wrap" id="token">
-  <div class="token-grid">
-    <div>
-      <span class="label">Token</span>
-      <h2><span data-cfg="ticker">$PSI</span> is the token behind the lab.</h2>
-      <p class="body">The lab is free to use, with no sign-up and no wallet connection. <span data-cfg="ticker">$PSI</span> is its community memecoin on pump.fun. There is no roadmap and no promise of returns: just a wavefunction waiting to be observed.</p>
-      <div class="ca"><span>Contract</span><code data-ca>Published at launch</code><button class="btn sm ghost" data-copy hidden>Copy</button></div>
-      <div class="row">
-        <a class="btn" data-buy data-soon="Launching soon on pump.fun">Buy on pump.fun</a>
-        <a class="btn ghost" data-social="xUrl" target="_blank" rel="noopener">X</a>
-        <a class="btn ghost" data-social="telegramUrl" target="_blank" rel="noopener">Telegram</a>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><b>Token checks</b><span class="status" id="ckStatus"><i class="dot off"></i>Available at launch</span></div>
-      <dl class="checks">
-        <div><dt>Network</dt><dd>Solana</dd></div>
-        <div><dt>Launchpad</dt><dd>pump.fun</dd></div>
-        <div><dt>Stage</dt><dd id="ckStage">—</dd></div>
-        <div><dt>Total supply</dt><dd id="ckSupply">—</dd></div>
-        <div><dt>Mint authority</dt><dd id="ckMint">—</dd></div>
-        <div><dt>Freeze authority</dt><dd id="ckFreeze">—</dd></div>
-        <div><dt>Top 10 holders</dt><dd id="ckTop">—</dd></div>
-        <div><dt>Holders</dt><dd id="ckHolders">—</dd></div>
-      </dl>
-      <p class="fine">Read live from Jupiter's token API. Always check the contract yourself on <a data-venue="solscan">Solscan</a> before you trade.</p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="wrap">
   <div class="foot">
     <div>
-      <a class="brand" href="#top"><img src="logo.svg" alt=""><span><b data-cfg="ticker">$PSI</b> Quantum Lab</span></a>
+      <a class="brand" href="#top"><img src="logo.svg" alt=""><span><b>Psi</b> Quantum Lab</span></a>
       <p>Exact quantum simulations you can operate in a browser.</p>
     </div>
     <div>
       <h4>Methodology</h4>
-      <p>All three experiments are computed on your device from the standard equations of quantum mechanics, exact for systems this small. Random outcomes come from the Web Crypto API. Your experiments never leave your device. Market figures come from the public DexScreener and Jupiter APIs.</p>
+      <p>All three experiments are computed on your device from the standard equations of quantum mechanics, exact for systems this small. Random outcomes come from the Web Crypto API. Nothing you do in the lab leaves your device.</p>
     </div>
     <div>
-      <h4>Disclaimer</h4>
-      <p><span data-cfg="ticker">$PSI</span> is a memecoin with no intrinsic value and no expectation of financial return. Crypto assets are highly volatile, so never spend more than you can afford to lose. Market data comes from third parties and can be delayed or wrong. Nothing on this site is financial advice.</p>
+      <h4>Privacy</h4>
+      <p>No sign-up, no cookies and no analytics. The page loads its fonts from Google Fonts and needs nothing else from the network.</p>
     </div>
   </div>
   <div class="foot-bottom">
@@ -625,7 +441,7 @@ footer{padding-block:56px 36px}
 'use strict';
 
 /* ================================ setup ================================ */
-const CFG = Object.assign({ ticker: '$PSI', name: 'Quantum Lab', contract: '', xUrl: '', telegramUrl: '' }, window.PSI_CONFIG || {});
+const CFG = Object.assign({ xUrl: '', telegramUrl: '' }, window.PSI_CONFIG || {});
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
@@ -639,31 +455,8 @@ const INK = '#f2f3f5', INK2 = '#a3a8b2', INK3 = '#6f7580', ACC = '#4f8cff', ACC_
 const rbuf = new Uint32Array(4096); let rpos = rbuf.length;
 function qrand(){ if (rpos >= rbuf.length){ crypto.getRandomValues(rbuf); rpos = 0; } return rbuf[rpos++] / 4294967296; }
 
-// Apply config.
-$$('[data-cfg]').forEach(el => { const v = CFG[el.dataset.cfg]; if (v) el.textContent = v; });
-const contract = (CFG.contract || '').trim();
-const buyUrl = contract ? 'https://pump.fun/coin/' + encodeURIComponent(contract) : '';
-$$('[data-buy]').forEach(a => {
-  if (buyUrl){ a.href = buyUrl; a.target = '_blank'; a.rel = 'noopener'; }
-  else { a.classList.add('soon'); a.setAttribute('aria-disabled', 'true'); a.textContent = a.dataset.soon || 'Soon'; }
-});
+// Community links come from config.js; a link with no address is removed.
 $$('[data-social]').forEach(a => { const u = CFG[a.dataset.social]; if (u) a.href = u; else a.remove(); });
-// The contract shows in full where it fits; on narrow screens it is cut in the middle so the start and the ending stay visible.
-$$('[data-ca]').forEach(el => {
-  if (!contract) return;
-  const a = document.createElement('span'), b = document.createElement('span');
-  a.className = 'a'; a.textContent = contract.slice(0, -6); b.className = 'b'; b.textContent = contract.slice(-6);
-  el.replaceChildren(a, b); el.title = contract;
-});
-$$('[data-copy]').forEach(btn => {
-  if (!contract) return;
-  btn.hidden = false;
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(contract); btn.textContent = 'Copied'; }
-    catch { const r = document.createRange(); r.selectNodeContents(btn.parentElement.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Press Ctrl+C'; }
-    setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
-  });
-});
 
 // Range sliders show their filled portion.
 function paintRange(r){ r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
@@ -1300,7 +1093,10 @@ function tick(now){
     ui.verdict.innerHTML = z > 3
       ? `<b>Classical limit exceeded by ${z.toFixed(0)} standard deviations.</b> No local hidden-variable theory can produce this. Experiments showing the same result earned the 2022 Nobel Prize in Physics.`
       : chsh.mode === 'lhv'
-        ? '<b>S stays at or below 2, as Bell proved it must.</b> Hidden instructions cannot reproduce entanglement. Switch the model to Quantum and run the test again.'
+        // This model averages exactly 2, Bell's limit, so a finite run lands just above it about half the time.
+        ? (S <= 2
+          ? '<b>S stays at or below 2, as Bell proved it must.</b> Hidden instructions cannot reproduce entanglement. Switch the model to Quantum and run the test again.'
+          : `<b>Only ${z.toFixed(1)} standard deviations above 2: sampling noise, not a violation.</b> This model sits exactly at Bell's limit, so finite runs scatter around 2. Switch the model to Quantum and run the test again.`)
         : '<b>Inconclusive on this run.</b> Run the test again.';
   }
 
@@ -1329,521 +1125,6 @@ function tick(now){
   stats();
   addLoop($('#entanglement'), frame);
 })();
-
-/* ============================ market data ============================ */
-// Read in the visitor's browser from two public, keyless APIs: DexScreener (pairs, price,
-// volume, trades) and Jupiter (holders, supply, authorities). Nothing is sent but the contract.
-const SUBS = '₀₁₂₃₄₅₆₇₈₉';
-const DISPLAY = '"Inter Tight", Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif';
-const num = v => typeof v === 'number' ? (isFinite(v) ? v : null) : (typeof v === 'string' && v.trim() !== '' && isFinite(+v)) ? +v : null;
-function fmtPrice(p){
-  p = num(p); if (p == null || p <= 0) return '—';
-  if (p >= 1) return '$' + p.toLocaleString('en-US', { maximumFractionDigits: 2 });
-  let z = Math.floor(-Math.log10(p));                       // zeros after the decimal point
-  if (z < 4) return '$' + p.toPrecision(4).replace(/(\.\d*?)0+$/, '$1');
-  let d = Math.round(p * Math.pow(10, z + 4));
-  if (d >= 10000){ z -= 1; d = Math.round(p * Math.pow(10, z + 4)); }
-  return '$0.0' + String(z).split('').map(c => SUBS[+c]).join('') + (String(d).slice(0, 4).replace(/0+$/, '') || '0');
-}
-// Puts a price in an element. Tiny prices show as $0.0₅7263, with the zero count drawn as a subscript
-// in the element's own font. The element's text stays the real decimal ($0.000007263): the extra zeros
-// are there at zero size and the subscript digit is CSS-only, so copying or a screen reader gets the true price.
-function setPrice(el, p){
-  const s = fmtPrice(p), m = s.match(/^\$0\.0([₀-₉]+)(\d+)$/);
-  if (!m){ el.textContent = s; el.removeAttribute('title'); return; }
-  const z = +[...m[1]].map(c => SUBS.indexOf(c)).join('');
-  const zeros = document.createElement('span'), sub = document.createElement('sub');
-  zeros.className = 'zh'; zeros.textContent = '0'.repeat(z - 1);
-  sub.className = 'z'; sub.dataset.z = z; sub.setAttribute('aria-hidden', 'true');
-  el.replaceChildren('$0.0', zeros, sub, m[2]);
-  el.title = el.textContent;
-}
-function fmtUsd(v){
-  v = num(v); if (v == null) return '—';
-  const a = Math.abs(v);
-  if (a >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
-  if (a >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
-  if (a >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'K';
-  return '$' + v.toFixed(0);
-}
-function fmtPct(v){ v = num(v); if (v == null) return '—'; const a = Math.abs(v); return (v > 0 ? '+' : v < 0 ? '−' : '') + a.toFixed(a >= 100 ? 0 : 1) + '%'; }
-function fmtInt(v){ v = num(v); return v == null ? '—' : Math.round(v).toLocaleString('en-US'); }
-function setSigned(el, v, text){ v = num(v); el.textContent = text; el.classList.toggle('pos', v > 0); el.classList.toggle('neg', v < 0); }
-const short = a => a.slice(0, 4) + '…' + a.slice(-4);
-
-const VENUES = {
-  pump: c => 'https://pump.fun/coin/' + c,
-  dex: c => 'https://dexscreener.com/solana/' + c,
-  gmgn: c => 'https://gmgn.ai/sol/token/' + c,
-  birdeye: c => 'https://birdeye.so/token/' + c + '?chain=solana',
-  jup: c => 'https://jup.ag/swap/SOL-' + c,
-  solscan: c => 'https://solscan.io/token/' + c,
-};
-const CA = encodeURIComponent(contract);
-$$('[data-venue]').forEach(a => {
-  if (contract){ a.href = VENUES[a.dataset.venue](CA); a.target = '_blank'; a.rel = 'noopener'; }
-  else if (a.classList.contains('btn')){ a.classList.add('soon'); a.setAttribute('aria-disabled', 'true'); }
-});
-$$('[data-chart]').forEach(a => { if (contract){ a.hidden = false; a.href = VENUES.dex(CA); a.target = '_blank'; a.rel = 'noopener'; } });
-
-const MK = { state: contract ? 'loading' : 'prelaunch', pair: null, tok: null, error: false };
-const mkSubs = [];
-function onMarket(fn){ mkSubs.push(fn); fn(MK); }
-function pickPair(list){
-  const mine = (Array.isArray(list) ? list : []).filter(p => p && p.baseToken && p.baseToken.address === contract);
-  const pools = mine.filter(p => p.dexId !== 'pumpfun' && num(p.liquidity && p.liquidity.usd) > 0).sort((a, b) => b.liquidity.usd - a.liquidity.usd);
-  return pools[0] || mine.find(p => p.dexId === 'pumpfun') || mine[0] || null;
-}
-function mkView(m){
-  const p = m.pair, t = m.tok, s1 = t && t.stats1h, s24 = t && t.stats24h, pc = p && p.priceChange, tx = p && p.txns && p.txns.h1;
-  const pick = (...vals) => { for (const v of vals){ const n = num(v); if (n != null) return n; } return null; };
-  return {
-    price: pick(p && p.priceUsd, t && t.usdPrice),
-    cap: pick(p && p.marketCap, t && t.mcap, p && p.fdv),
-    vol: pick(p && p.volume && p.volume.h24, s24 && (num(s24.buyVolume) || 0) + (num(s24.sellVolume) || 0)),
-    h1: pick(pc && pc.h1, s1 && s1.priceChange),
-    h24: pick(pc && pc.h24, s24 && s24.priceChange),
-    buys: pick(tx && tx.buys, s1 && s1.numBuys),
-    sells: pick(tx && tx.sells, s1 && s1.numSells),
-    traders: pick(s1 && s1.numTraders),
-    holders: pick(t && t.holderCount),
-  };
-}
-async function getJSON(url){ const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
-let mkTimer = 0, mkLast = 0;
-async function pollMarket(){
-  clearTimeout(mkTimer);
-  if (document.hidden) return;                                // resumes when the tab is visible again
-  mkLast = Date.now();
-  const [d, j] = await Promise.allSettled([
-    getJSON('https://api.dexscreener.com/tokens/v1/solana/' + CA),
-    getJSON('https://lite-api.jup.ag/tokens/v2/search?query=' + CA),
-  ]);
-  if (d.status === 'fulfilled') MK.pair = pickPair(d.value) || MK.pair;
-  if (j.status === 'fulfilled' && Array.isArray(j.value)) MK.tok = j.value.find(t => t && t.id === contract) || MK.tok;
-  MK.error = d.status === 'rejected' && j.status === 'rejected';
-  MK.state = (MK.pair || MK.tok) ? 'live' : MK.error ? 'error' : 'waiting';
-  mkSubs.forEach(f => f(MK));
-  mkTimer = setTimeout(pollMarket, 20000);
-}
-
-/* ============================== ticker bar ============================== */
-(function ticker(){
-  const pre = $('#tkPre'), live = $$('.tk-live'), dot = $('#tkDot');
-  if (contract){ $('.tk-ca').hidden = false; $('#tkCa').textContent = short(contract); $('#tkCa').title = contract; }
-  onMarket(m => {
-    const on = m.state === 'live', v = mkView(m);
-    pre.hidden = on; live.forEach(e => { e.hidden = !on; });
-    dot.className = 'dot' + (on ? '' : ' off');
-    if (!on){
-      pre.textContent = m.state === 'prelaunch' ? 'Launching on pump.fun. The contract address is published here at launch.'
-        : m.state === 'loading' ? 'Loading market data'
-        : m.state === 'error' ? 'Market data is unavailable right now. Retrying.'
-        : 'Waiting for DexScreener to list the pair. This takes a few minutes after launch.';
-      return;
-    }
-    setPrice($('#tkPrice'), v.price);
-    setSigned($('#tkChg'), v.h24, fmtPct(v.h24));
-    $('#tkCap').textContent = fmtUsd(v.cap);
-    $('#tkVol').textContent = fmtUsd(v.vol);
-    $('#tkHold').textContent = fmtInt(v.holders);
-  });
-  onMarket(m => {
-    const v = mkView(m);
-    setPrice($('#mkPrice'), v.price);
-    $('#mkCap').textContent = fmtUsd(v.cap);
-    $('#mkVol').textContent = fmtUsd(v.vol);
-    setSigned($('#mkH1'), v.h1, fmtPct(v.h1));
-    setSigned($('#mkH24'), v.h24, fmtPct(v.h24));
-  });
-})();
-
-/* ================== chart in superposition (market panel) ================== */
-(function monitor(){
-  const cv = $('#chart'); const LW = 720, LH = 380; const st = stage(cv, LW, LH); const ctx = st.ctx;
-  const screen = $('#chartScreen'), frameBox = $('#chartFrame');
-  const btn = $('#chartObserve'), stateEl = $('#chartState'), msg = $('#chartMsg');
-  const N = 80, cols = [ACC, INK2];
-  let paths, phase = 'super', chosen = 0, tc = 0, reveal = false;
-  function walk(drift){ const pts = []; let v = 0, m = 0; for (let i = 0; i < N; i++){ m = m * 0.65 + (qrand() - 0.5); v += drift + m * 0.05; pts.push(v); } return pts; }
-  function gen(){
-    let up = walk(0.02), dn = walk(-0.02);
-    if (up[N - 1] < dn[N - 1]) [up, dn] = [dn, up];
-    const all = up.concat(dn), mn = Math.min(...all), mx = Math.max(...all);
-    const T = 40, B = LH - 40, map = v => B - (v - mn) / ((mx - mn) || 1) * (B - T);
-    paths = [up.map(map), dn.map(map)];
-  }
-  gen();
-  const X = i => 24 + i / (N - 1) * (LW - 100);
-  function showChart(){
-    const pa = MK.pair && MK.pair.pairAddress; if (!pa) return;
-    if (frameBox.dataset.pair !== pa){
-      frameBox.innerHTML = '';
-      const f = document.createElement('iframe');
-      f.src = 'https://dexscreener.com/solana/' + encodeURIComponent(pa) + '?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15';
-      f.title = CFG.ticker + ' live chart on DexScreener';
-      frameBox.appendChild(f); frameBox.dataset.pair = pa;
-    }
-    screen.classList.add('reveal');
-  }
-  function frame(t, dt){
-    if (screen.classList.contains('reveal')) return;
-    const c = ctx; c.setTransform(st.scale, 0, 0, st.scale, 0, 0); c.clearRect(0, 0, LW, LH);
-    c.fillStyle = 'rgba(255,255,255,.06)';
-    for (let i = 1; i < 5; i++) c.fillRect(0, Math.round(i * LH / 5), LW, 1);
-    if (phase === 'collapse'){ tc += dt / 0.8; if (tc >= 1){ tc = 1; phase = 'done'; if (reveal) showChart(); } }
-    const cloud = phase === 'super' ? 1 : phase === 'collapse' ? 1 - tc : 0;
-    if (cloud > 0){
-      c.beginPath();
-      for (let i = 0; i < N; i++) i ? c.lineTo(X(i), paths[0][i]) : c.moveTo(X(i), paths[0][i]);
-      for (let i = N - 1; i >= 0; i--) c.lineTo(X(i), paths[1][i]);
-      c.closePath(); c.fillStyle = `rgba(${ACC_RGB},${0.07 * cloud})`; c.fill();
-    }
-    for (let k = 0; k < 2; k++){
-      let a, lw = 1.8;
-      if (phase === 'super') a = 0.7 + 0.25 * Math.sin(t * (2.6 + k * 1.3) + k * 2.1);
-      else { const win = k === chosen; a = win ? 0.7 + 0.3 * tc : (1 - tc) * 0.7; lw = win ? 1.8 + 0.7 * tc : 1.8; }
-      if (a <= 0.01) continue;
-      c.save(); c.globalAlpha = a; c.strokeStyle = c.fillStyle = cols[k]; c.lineWidth = lw; c.lineJoin = 'round';
-      if (phase === 'super') c.setLineDash([6, 5]);
-      c.beginPath(); for (let i = 0; i < N; i++) i ? c.lineTo(X(i), paths[k][i]) : c.moveTo(X(i), paths[k][i]);
-      c.stroke(); c.setLineDash([]);
-      const ex = X(N - 1), ey = paths[k][N - 1];
-      c.beginPath(); c.arc(ex, ey, 4, 0, TAU); c.fill();
-      c.font = `500 15px ${MONO}`; c.textBaseline = 'middle'; c.textAlign = 'left';
-      c.fillText(k ? '|↓⟩' : '|↑⟩', ex + 12, ey);
-      c.restore();
-    }
-  }
-  btn.addEventListener('click', () => {
-    if (phase === 'super'){
-      const v = mkView(MK), live = MK.state === 'live' && !!(MK.pair && MK.pair.pairAddress);
-      reveal = live;
-      chosen = live ? (v.h24 != null && v.h24 < 0 ? 1 : 0) : (qrand() < 0.5 ? 0 : 1);
-      phase = 'collapse'; tc = reduceMotion ? 1 : 0;
-      const ket = chosen ? '|↓⟩' : '|↑⟩';
-      stateEl.textContent = ket; stateEl.className = 'state ' + (chosen ? 'down' : 'up');
-      msg.textContent = live ? `Collapsed to ${ket}: ${fmtPct(v.h24)} over 24 hours. Live chart from DexScreener.`
-        : (chosen ? "Collapsed to |↓⟩. In the other branch of the multiverse, you're up." : 'Collapsed to |↑⟩. This branch of the multiverse is a good one.')
-          + (contract ? ' The live chart appears once DexScreener lists the pair.' : ' The live chart appears here after launch.');
-      btn.textContent = 'Back to superposition';
-    } else {
-      screen.classList.remove('reveal'); reveal = false;
-      gen(); phase = 'super'; stateEl.textContent = '(|↑⟩ + |↓⟩)/√2'; stateEl.className = 'state';
-      msg.textContent = 'Both branches are real until you look.'; btn.textContent = 'Observe';
-    }
-  });
-  addLoop($('#market'), frame);
-})();
-
-/* ===================== order flow as a Stern–Gerlach test ===================== */
-(function orderFlow(){
-  const cv = $('#flow'); const LW = 520, LH = 320; const st = stage(cv, LW, LH); const ctx = st.ctx;
-  const statusEl = $('#flowStatus'), note = $('#flowNote');
-  const CAP = 1500, SY = 160, SX = 42, MX0 = 150, MX1 = 230, PX0 = 336, PX1 = 426, PY0 = 30, PY1 = 262;
-  const CY = [200, 92];                                 // landing height: [sells, buys]
-  const dots = [[], []], fly = [];
-  let want = [0, 0], raw = [0, 0], live = false, demoT = 0;
-  const gauss = () => (qrand() + qrand() + qrand() + qrand() - 2) / 0.577;
-  function land(b, x, y, flash){ dots[b].push({ x, y, age: flash ? 0 : 9 }); }
-  function launch(b, delay, flash){
-    const x = clamp(381 + gauss() * 13, PX0 + 6, PX1 - 6), y = clamp(CY[b] + gauss() * 17, PY0 + 6, PY1 - 6);
-    if (reduceMotion) land(b, x, y, false); else fly.push({ b, x, y, u: -delay, flash });
-  }
-  function sync(){ // make the plate match the wanted counts
-    for (let b = 0; b < 2; b++){
-      let inflight = 0; for (const f of fly) if (f.b === b) inflight++;
-      let need = want[b] - dots[b].length - inflight;
-      if (need > 0){ const spread = Math.min(2.5, need * 0.06), flash = need <= 40; for (let i = 0; i < need; i++) launch(b, need > 1 ? qrand() * spread : 0, flash); }
-      while (need < 0 && dots[b].length){ dots[b].shift(); need++; }
-    }
-  }
-  function setCounts(buys, sells){
-    raw = [sells, buys];
-    const tot = buys + sells, k = tot > CAP ? CAP / tot : 1;
-    want = [Math.round(sells * k), Math.round(buys * k)];
-    sync();
-  }
-  setCounts(600, 520);
-  onMarket(m => {
-    const v = mkView(m), ok = m.state === 'live' && v.buys != null && v.sells != null;
-    if (ok){
-      if (!live){ live = true; dots[0].length = 0; dots[1].length = 0; fly.length = 0; }
-      setCounts(v.buys, v.sells);
-      statusEl.innerHTML = '<i class="dot"></i>Live';
-      const tot = v.buys + v.sells;
-      note.textContent = 'Each dot is one trade from the last hour, read from DexScreener. Buys deflect up to |↑⟩, sells down to |↓⟩.'
-        + (tot > CAP ? ` Showing ${CAP.toLocaleString('en-US')} of ${tot.toLocaleString('en-US')} trades, in proportion.` : '');
-    } else if (!live){
-      statusEl.innerHTML = '<i class="dot off"></i>Demo';
-      note.textContent = 'Each dot is one trade: buys deflect up to |↑⟩, sells down to |↓⟩. '
-        + (contract ? 'Simulated until DexScreener lists the pair.' : 'These trades are simulated until launch.');
-    }
-    $('#flBuys').textContent = fmtInt(v.buys); $('#flSells').textContent = fmtInt(v.sells);
-    $('#flTraders').textContent = fmtInt(v.traders); $('#flHolders').textContent = fmtInt(v.holders);
-  });
-  const bez = (u, x0, y0, cx, cy, x1, y1) => { const a = 1 - u; return [a * a * x0 + 2 * a * u * cx + u * u * x1, a * a * y0 + 2 * a * u * cy + u * u * y1]; };
-  function pos(f, u){ u = clamp(u, 0, 1); return u < 0.32 ? [SX + (MX0 - SX) * u / 0.32, SY] : bez((u - 0.32) / 0.68, MX0, SY, MX1 + 10, SY, f.x, f.y); }
-
-  function frame(t, dt){
-    if (!live){
-      demoT -= dt;
-      if (demoT <= 0){
-        demoT = 0.5 + qrand() * 1.2;
-        const n = 1 + (qrand() * 3 | 0);
-        for (let i = 0; i < n; i++) want[qrand() < 0.54 ? 1 : 0]++;
-        while (want[0] + want[1] > 1120){ const b = qrand() < 0.5 ? 0 : 1; if (want[b] > 0) want[b]--; }
-        sync();
-      }
-    }
-    const c = ctx; c.setTransform(st.scale, 0, 0, st.scale, 0, 0); c.clearRect(0, 0, LW, LH);
-    // beams
-    c.lineWidth = 1;
-    for (let b = 0; b < 2; b++){
-      c.strokeStyle = b ? `rgba(${ACC_RGB},.18)` : 'rgba(255,255,255,.11)';
-      c.beginPath(); c.moveTo(SX, SY); c.lineTo(MX0, SY); c.quadraticCurveTo(MX1 + 10, SY, PX0, CY[b]); c.stroke();
-    }
-    // detector plate and hits
-    c.fillStyle = '#0f1114'; c.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
-    c.strokeStyle = 'rgba(255,255,255,.14)'; c.strokeRect(PX0 + 0.5, PY0 + 0.5, PX1 - PX0 - 1, PY1 - PY0 - 1);
-    for (let b = 0; b < 2; b++){
-      c.fillStyle = b ? `rgba(${ACC_RGB},.8)` : 'rgba(232,236,244,.72)';
-      for (const d of dots[b]) c.fillRect(d.x - 0.8, d.y - 0.8, 1.6, 1.6);
-      c.lineWidth = 1.2;
-      for (const d of dots[b]){
-        if (d.age >= 0.6) continue;
-        d.age += dt; const a = Math.max(0, 1 - d.age / 0.6);
-        c.strokeStyle = b ? `rgba(${ACC_RGB},${a})` : `rgba(255,255,255,${a})`;
-        c.beginPath(); c.arc(d.x, d.y, 2 + 7 * (1 - a), 0, TAU); c.stroke();
-      }
-    }
-    // particles in flight
-    c.lineWidth = 1;
-    for (let i = fly.length - 1; i >= 0; i--){
-      const f = fly[i]; f.u += dt * 1.25;
-      if (f.u < 0) continue;
-      if (f.u >= 1){ fly.splice(i, 1); land(f.b, f.x, f.y, f.flash); continue; }
-      const [x, y] = pos(f, f.u), [x2, y2] = pos(f, f.u - 0.05);
-      c.strokeStyle = f.b ? `rgba(${ACC_RGB},.5)` : 'rgba(255,255,255,.4)';
-      c.beginPath(); c.moveTo(x2, y2); c.lineTo(x, y); c.stroke();
-      c.fillStyle = f.b ? ACC : INK; c.beginPath(); c.arc(x, y, 1.8, 0, TAU); c.fill();
-    }
-    // source and magnet
-    c.fillStyle = '#1b1d22'; c.fillRect(12, SY - 12, 26, 24);
-    c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(12, SY - 12, 26, 1);
-    c.fillStyle = INK; c.beginPath(); c.arc(SX, SY, 2.6, 0, TAU); c.fill();
-    c.fillStyle = '#1b1d22'; c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(MX0, 70); c.lineTo(MX1, 70); c.lineTo(MX1, 124); c.lineTo((MX0 + MX1) / 2, 144); c.lineTo(MX0, 124); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.rect(MX0, 178, MX1 - MX0, 66); c.fill(); c.stroke();
-    c.font = `500 13px ${MONO}`; c.fillStyle = INK3; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('N', (MX0 + MX1) / 2, 98); c.fillText('S', (MX0 + MX1) / 2, 211);
-    const lk = st.css < 0.85 ? Math.min(1.5, 0.85 / st.css) : 1, px = n => Math.round(n * lk) + 'px';
-    c.font = `400 ${px(12)} ${SANS}`;
-    tag(c, 'Trades', 12, SY + 20, 'left', INK3, null);
-    tag(c, 'Magnet', (MX0 + MX1) / 2, 252, 'center', INK3, null);
-    for (let b = 0; b < 2; b++){
-      c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.font = `500 ${px(13)} ${SANS}`; c.fillStyle = b ? ACC : INK; c.fillText(b ? 'Buys' : 'Sells', PX1 + 12, CY[b] - 10 * lk);
-      c.font = `400 ${px(13)} ${MONO}`; c.fillStyle = INK2; c.fillText((b ? '|↑⟩' : '|↓⟩') + (live && lk === 1 ? ' ' + raw[b].toLocaleString('en-US') : ''), PX1 + 12, CY[b] + 10 * lk);
-    }
-    // buy share
-    const nb = live ? raw[1] : dots[1].length, ns = live ? raw[0] : dots[0].length, share = nb + ns ? nb / (nb + ns) : 0.5;
-    const bx0 = 12, bx1 = LW - 12, by = 300;
-    c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(bx0, by, bx1 - bx0, 4);
-    c.fillStyle = ACC; c.fillRect(bx0, by, (bx1 - bx0) * share, 4);
-    c.font = `400 ${px(12)} ${SANS}`; c.textBaseline = 'alphabetic';
-    c.textAlign = 'left'; c.fillStyle = INK2; c.fillText(`Buy share ${(share * 100).toFixed(0)}%`, bx0, by - 9);
-    c.textAlign = 'right'; c.fillStyle = INK3; c.fillText(live ? 'Last hour' : 'Simulated', bx1, by - 9);
-  }
-  addLoop($('#market'), frame);
-})();
-
-/* ================================ bag check ================================ */
-(function bagCheck(){
-  const cv = $('#bagCard'); const W = 1200, H = 630; const st = stage(cv, W, H); const ctx = st.ctx;
-  const handleIn = $('#bagHandle'), mBtn = $('#bagMeasure'), copyBtn = $('#bagCopy'), saveBtn = $('#bagSave'), post = $('#bagPost'), hint = $('#bagHint');
-  if (!(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write)) copyBtn.hidden = true;
-  const site = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
-  const dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  let S = null, shown = [1, 0, 0], anim = null, ring = null, dirty = true, lastW = 0;
-  const handle = () => (handleIn.value || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15);
-  handleIn.addEventListener('input', () => { const h = handle(); if (handleIn.value !== h) handleIn.value = h; dirty = true; });
-
-  function slerp(a, b, u){
-    const d = clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1), th = Math.acos(d), s = Math.sin(th);
-    if (s < 1e-4) return (u < 0.5 ? a : b).slice();
-    const k0 = Math.sin((1 - u) * th) / s, k1 = Math.sin(u * th) / s;
-    return [a[0] * k0 + b[0] * k1, a[1] * k0 + b[1] * k1, a[2] * k0 + b[2] * k1];
-  }
-  function tagline(){
-    if (!S) return 'Press Measure to collapse it.';
-    if (S.pending) return 'Collapsing the wavefunction…';
-    const p = S.out === 'pump' ? S.p : 1 - S.p;
-    if (S.out === 'pump') return p < 0.35 ? 'Collapsed to |pump⟩ against the odds.' : p > 0.8 ? 'Collapsed to |pump⟩, as the amplitudes said.' : 'Collapsed to |pump⟩. This branch is a good one.';
-    return p < 0.35 ? 'Collapsed to |dump⟩ against the odds.' : "Collapsed to |dump⟩. In another branch, you're up.";
-  }
-  function seg(c, parts, x, y){ for (const [text, col] of parts){ c.fillStyle = col; c.fillText(text, x, y); x += c.measureText(text).width; } return x; }
-  function logo(c, x, y, s){
-    c.save(); c.translate(x, y); c.scale(s / 512, s / 512);
-    c.fillStyle = '#16181c'; c.beginPath(); c.roundRect(0, 0, 512, 512, 112); c.fill();
-    c.lineWidth = 10; c.strokeStyle = 'rgba(255,255,255,.2)';
-    c.beginPath(); c.arc(256, 256, 200, 0, TAU); c.stroke();
-    c.beginPath(); c.ellipse(256, 256, 200, 62, 0, 0, TAU); c.stroke();
-    c.lineWidth = 30; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = INK;
-    c.beginPath(); c.moveTo(150, 146); c.lineTo(150, 200); c.quadraticCurveTo(150, 304, 256, 304); c.quadraticCurveTo(362, 304, 362, 200); c.lineTo(362, 146);
-    c.moveTo(256, 104); c.lineTo(256, 408); c.stroke();
-    c.fillStyle = ACC; c.beginPath(); c.arc(420, 292, 18, 0, TAU); c.fill();
-    c.restore();
-  }
-  function sphere(c, cx, cy, R, arrow, ghost){
-    const yw = -0.55, pt = 0.32, cyw = Math.cos(yw), syw = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt);
-    const P = v => { const x1 = v[0] * cyw - v[1] * syw, y1 = v[0] * syw + v[1] * cyw; return [cx + R * y1, cy - R * (v[2] * cp - x1 * sp), x1 * cp + v[2] * sp]; };
-    c.lineWidth = 1.5; c.lineCap = 'butt';
-    c.fillStyle = 'rgba(255,255,255,.025)'; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,.26)'; c.stroke();
-    for (const fn of [u => [Math.cos(u), Math.sin(u), 0], u => [Math.cos(u), 0, Math.sin(u)]]){
-      let prev = P(fn(0));
-      for (let i = 1; i <= 96; i++){
-        const cur = P(fn(i / 96 * TAU));
-        c.strokeStyle = prev[2] + cur[2] >= 0 ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.07)';
-        c.beginPath(); c.moveTo(prev[0], prev[1]); c.lineTo(cur[0], cur[1]); c.stroke(); prev = cur;
-      }
-    }
-    const Np = P([0, 0, 1]), Sp = P([0, 0, -1]), O = P([0, 0, 0]);
-    c.setLineDash([4, 6]); c.strokeStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.moveTo(Np[0], Np[1]); c.lineTo(Sp[0], Sp[1]); c.stroke(); c.setLineDash([]);
-    c.font = `500 22px ${MONO}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillStyle = ACC; c.fillText('|pump⟩', Np[0], Np[1] - 30);
-    c.fillStyle = INK; c.fillText('|dump⟩', Sp[0], Sp[1] + 30);
-    if (ghost){
-      const g = P(ghost);
-      c.setLineDash([5, 6]); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(O[0], O[1]); c.lineTo(g[0], g[1]); c.stroke(); c.setLineDash([]);
-      c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(g[0], g[1], 5, 0, TAU); c.fill();
-    }
-    const tp = P(arrow);
-    c.strokeStyle = ACC; c.lineWidth = 4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(O[0], O[1]); c.lineTo(tp[0], tp[1]); c.stroke();
-    c.fillStyle = `rgba(${ACC_RGB},.22)`; c.beginPath(); c.arc(tp[0], tp[1], 16, 0, TAU); c.fill();
-    c.fillStyle = ACC; c.beginPath(); c.arc(tp[0], tp[1], 8, 0, TAU); c.fill();
-    if (ring != null){ c.strokeStyle = `rgba(255,255,255,${(1 - ring) * 0.8})`; c.lineWidth = 2; c.beginPath(); c.arc(tp[0], tp[1], 12 + 60 * ring, 0, TAU); c.stroke(); }
-    c.fillStyle = INK2; c.beginPath(); c.arc(O[0], O[1], 3, 0, TAU); c.fill();
-  }
-  function draw(c, final){
-    const done = !!(S && !S.pending), s = S || { a: Math.SQRT1_2, b: Math.SQRT1_2, phi: 0, p: 0.5 };
-    c.fillStyle = '#0a0b0d'; c.fillRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 2; c.strokeRect(1, 1, W - 2, H - 2);
-    logo(c, 64, 51, 52);
-    c.textBaseline = 'middle'; c.textAlign = 'left';
-    c.font = `600 25px ${SANS}`; const x = seg(c, [[CFG.ticker, INK]], 130, 77);
-    c.font = `400 25px ${SANS}`; seg(c, [[' Quantum Lab', INK2]], x, 77);
-    c.textAlign = 'right'; c.font = `400 19px ${SANS}`; c.fillStyle = INK3; c.fillText('Quantum bag check  ·  ' + dateStr, W - 64, 77);
-    c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(64, 130, W - 128, 1); c.fillRect(64, 566, W - 128, 1);
-    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    const h = handle();
-    c.font = `400 26px ${SANS}`; c.fillStyle = INK2; c.fillText((h ? '@' + h + "'s " : 'A ') + CFG.ticker + ' bag', 64, 190);
-    c.font = `400 17px ${SANS}`; c.fillStyle = INK3; c.fillText(S ? `State, relative phase ${Math.round(s.phi / DEG)}°` : 'State', 64, 236);
-    c.font = `500 40px ${MONO}`;
-    seg(c, [[s.a.toFixed(2), ACC], ['|pump⟩', INK], [' + ', INK3], [s.b.toFixed(2), ACC], ['|dump⟩', INK]], 64, 286);
-    [['P(pump)', s.p, ACC], ['P(dump)', 1 - s.p, INK]].forEach(([lab, v, col], i) => {
-      const y = 338 + i * 40;
-      c.textAlign = 'left'; c.font = `400 18px ${MONO}`; c.fillStyle = INK3; c.fillText(lab, 64, y + 6);
-      c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(170, y - 3, 330, 6);
-      c.fillStyle = col; c.fillRect(170, y - 3, 330 * v, 6);
-      c.textAlign = 'right'; c.font = `500 18px ${MONO}`; c.fillStyle = INK; c.fillText((v * 100).toFixed(1) + '%', 610, y + 6);
-    });
-    c.textAlign = 'left';
-    c.font = `400 17px ${SANS}`; c.fillStyle = INK3; c.fillText('Measured', 64, 444);
-    c.font = `300 62px ${DISPLAY}`;
-    if (done){ c.fillStyle = S.out === 'pump' ? ACC : INK; c.fillText('|' + S.out + '⟩', 62, 504); }
-    else { c.fillStyle = INK3; c.fillText(S ? 'Measuring…' : 'Not yet', 62, 504); }
-    c.font = `400 21px ${SANS}`; c.fillStyle = INK2; c.fillText(tagline(), 64, 545);
-    c.font = `400 16px ${SANS}`; c.fillStyle = INK3; c.fillText('Random state from a cryptographic random number generator. Not a prediction.', 64, 603);
-    c.textAlign = 'right'; c.font = `400 16px ${MONO}`; c.fillStyle = INK2;
-    c.fillText(site ? site.replace(/^https?:\/\//, '').replace(/\/$/, '') : contract ? 'CA ' + short(contract) : 'pump.fun', W - 64, 603);
-    const arrow = final ? (done ? [0, 0, S.out === 'pump' ? 1 : -1] : S ? S.vec : [1, 0, 0]) : shown;
-    const r0 = ring; if (final) ring = null;
-    sphere(c, 912, 350, 168, arrow, done ? S.vec : null);
-    ring = r0;
-  }
-  function postText(){
-    return `Measured my ${CFG.ticker} bag in the Quantum Lab: ${S.a.toFixed(2)}|pump⟩ + ${S.b.toFixed(2)}|dump⟩, collapsed to |${S.out}⟩.` + (site ? `\n\nMeasure yours: ${site}` : '');
-  }
-  function finish(){
-    S.pending = false; mBtn.disabled = false; mBtn.textContent = 'Measure again';
-    saveBtn.disabled = false; copyBtn.disabled = false;
-    post.removeAttribute('aria-disabled'); post.target = '_blank'; post.rel = 'noopener';
-    const via = ((CFG.xUrl || '').match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/?$/i) || [])[1];   // tags the project account
-    post.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(postText()) + (via ? '&via=' + via : '');
-    dirty = true;
-  }
-  mBtn.addEventListener('click', () => {
-    const z = 2 * qrand() - 1, phi = qrand() * TAU, r = Math.sqrt(1 - z * z), p = (1 + z) / 2;   // uniform on the sphere
-    const out = qrand() < p ? 'pump' : 'dump', vec = [r * Math.cos(phi), r * Math.sin(phi), z], pole = [0, 0, out === 'pump' ? 1 : -1];
-    S = { a: Math.sqrt(p), b: Math.sqrt(1 - p), phi, p, out, vec, pending: true };
-    if (reduceMotion){ shown = pole; finish(); return; }
-    mBtn.disabled = true; dirty = true;
-    anim = { from: shown.slice(), to: vec, t: 0, dur: 0.6, next(){ anim = { from: vec, to: pole, t: 0, dur: 0.5, next(){ ring = 0; finish(); } }; } };
-  });
-  function render(){ const k = document.createElement('canvas'); k.width = W; k.height = H; draw(k.getContext('2d'), true); return k; }
-  const toBlob = () => new Promise(res => render().toBlob(res, 'image/png'));
-  saveBtn.addEventListener('click', async () => {
-    const b = await toBlob(), u = URL.createObjectURL(b), a = document.createElement('a');
-    a.href = u; a.download = 'psi-bag-check.png'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 4000);
-  });
-  copyBtn.addEventListener('click', async () => {
-    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': toBlob() })]); copyBtn.textContent = 'Copied'; hint.textContent = 'Card copied. Open Post on X and paste it into your post.'; }
-    catch { copyBtn.textContent = 'Copy failed'; hint.textContent = 'Your browser blocked the copy. Use Download instead, then attach the file.'; }
-    setTimeout(() => { copyBtn.textContent = 'Copy image'; }, 1800);
-  });
-  if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
-  function frame(t, dt){
-    if (anim){
-      anim.t += dt; const u = Math.min(1, anim.t / anim.dur), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-      shown = slerp(anim.from, anim.to, e);
-      if (u >= 1){ const n = anim.next; anim = null; n(); }
-      dirty = true;
-    }
-    if (ring != null){ ring += dt / 0.9; if (ring >= 1) ring = null; dirty = true; }
-    if (cv.width !== lastW){ lastW = cv.width; dirty = true; }
-    if (!dirty) return; dirty = false;
-    ctx.setTransform(st.scale, 0, 0, st.scale, 0, 0); draw(ctx, false);
-  }
-  addLoop($('#bag'), frame);
-})();
-
-/* ============================== token checks ============================== */
-(function tokenChecks(){
-  const status = $('#ckStatus'), el = id => $('#' + id);
-  const DEX = { pumpswap: 'PumpSwap', raydium: 'Raydium', meteora: 'Meteora', orca: 'Orca' };
-  function flag(node, v){
-    node.classList.remove('pos', 'neg');
-    if (v === true){ node.textContent = 'Revoked'; node.classList.add('pos'); }
-    else if (v === false){ node.textContent = 'Active'; node.classList.add('neg'); }
-    else node.textContent = '—';
-  }
-  onMarket(m => {
-    const t = m.tok;
-    status.innerHTML = m.state === 'prelaunch' ? '<i class="dot off"></i>Available at launch'
-      : t ? '<i class="dot"></i>Live from Jupiter'
-      : m.state === 'error' ? '<i class="dot off"></i>Unavailable, retrying'
-      : '<i class="dot off"></i>Waiting for data';
-    if (!t) return;
-    const p = m.pair, au = t.audit || {};
-    el('ckStage').textContent = (t.graduatedPool || t.graduatedAt) ? 'Graduated' + (p && DEX[p.dexId] ? ' to ' + DEX[p.dexId] : '') : 'Bonding curve';
-    el('ckSupply').textContent = fmtInt(t.totalSupply);
-    flag(el('ckMint'), au.mintAuthorityDisabled);
-    flag(el('ckFreeze'), au.freezeAuthorityDisabled);
-    const top = num(au.topHoldersPercentage);
-    el('ckTop').textContent = top == null ? '—' : top.toFixed(1) + '%';
-    el('ckHolders').textContent = fmtInt(t.holderCount);
-  });
-})();
-
-if (contract){
-  pollMarket();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - mkLast > 19000) pollMarket(); });
-}
 
 requestAnimationFrame(tick);
 })();
