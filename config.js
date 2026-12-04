@@ -1,6 +1,6 @@
 // =====================================================================
 //  EDIT ME — this is the only file you need to touch after launch.
-//  Save it, re-upload the folder, done.
+//  Edit it on github.com and commit. The site updates in about a minute.
 // =====================================================================
 window.PSI_CONFIG = {
   ticker: "$PSI",
@@ -12,6 +12,6 @@ window.PSI_CONFIG = {
   contract: "",
 
   // Optional. Leave "" to hide the button.
-  xUrl: "",          // e.g. "https://x.com/yourhandle"
+  xUrl: "https://x.com/psiquantumlab",
   telegramUrl: "",   // e.g. "https://t.me/yourgroup"
 };

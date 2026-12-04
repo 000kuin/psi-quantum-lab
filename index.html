@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://psiquantumlab.online/">
 <meta property="og:image" content="https://psiquantumlab.online/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@psiquantumlab">
 <meta name="twitter:title" content="$PSI Quantum Lab">
 <meta name="twitter:description" content="Quantum mechanics, running live in your browser.">
 <meta name="twitter:image" content="https://psiquantumlab.online/og.png">
@@ -1740,7 +1741,8 @@ async function pollMarket(){
     S.pending = false; mBtn.disabled = false; mBtn.textContent = 'Measure again';
     saveBtn.disabled = false; copyBtn.disabled = false;
     post.removeAttribute('aria-disabled'); post.target = '_blank'; post.rel = 'noopener';
-    post.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(postText());
+    const via = ((CFG.xUrl || '').match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/?$/i) || [])[1];   // tags the project account
+    post.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(postText()) + (via ? '&via=' + via : '');
     dirty = true;
   }
   mBtn.addEventListener('click', () => {
