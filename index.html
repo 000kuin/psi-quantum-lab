@@ -60,6 +60,7 @@ button,input{font:inherit; color:inherit}
 .nav nav a{font-size:14px; color:var(--ink2); transition:color .15s}
 .nav nav a:hover{color:var(--ink)}
 @media (max-width:780px){ .nav nav{display:none} .nav .btn{margin-left:auto} }
+@media (max-width:359px){ .nav{gap:16px} .nav .brand .bn{display:none} }
 
 /* buttons */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 18px; border:1px solid transparent; border-radius:9px; background:var(--ink); color:#0a0b0d; font-weight:500; font-size:14.5px; line-height:1; cursor:pointer; white-space:nowrap; transition:background .15s, border-color .15s, opacity .15s}
@@ -81,7 +82,8 @@ button,input{font:inherit; color:inherit}
 .hero-fig canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
 .hero-fig figcaption{position:absolute; top:26px; right:var(--gut); display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2)}
 .hero-fig figcaption b{font:500 13px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums}
-.live{display:inline-flex; align-items:center; gap:9px; height:30px; padding:0 13px 0 11px; border:1px solid var(--rule2); border-radius:99px; font-size:13px; color:var(--ink2); background:rgba(10,11,13,.6)}
+.live{display:inline-flex; align-items:center; gap:9px; min-height:30px; padding:5px 13px 5px 11px; border:1px solid var(--rule2); border-radius:99px; font-size:13px; line-height:18px; color:var(--ink2); background:rgba(10,11,13,.6)}
+@media (max-width:409px){ .live .lv-x{display:none} }
 .dot{width:7px; height:7px; flex:none; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); animation:pulse 2.2s ease-in-out infinite}
 .dot.off{background:var(--ink3); box-shadow:0 0 0 3px rgba(255,255,255,.06); animation:none}
 @keyframes pulse{50%{opacity:.4}}
@@ -89,8 +91,10 @@ h1{margin:22px 0 20px; font:300 clamp(42px,5vw,66px)/1.03 var(--display); letter
 .lede{margin:0; max-width:520px; font-size:18px; line-height:1.55; color:var(--ink2)}
 .row{display:flex; flex-wrap:wrap; gap:10px}
 .ca{display:flex; align-items:center; gap:12px; max-width:520px; height:46px; margin-top:16px; padding:0 6px 0 14px; border:1px solid var(--rule); border-radius:10px; background:rgba(12,13,16,.75)}
-.ca span{flex:none; font-size:13px; color:var(--ink3)}
-.ca code{flex:1; min-width:0; font:13px var(--mono); color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ca > span{flex:none; font-size:13px; color:var(--ink3)}
+.ca code{flex:1; min-width:0; font:13px/20px var(--mono); color:var(--ink2); white-space:nowrap; overflow:hidden}
+.z{font-size:.7em; line-height:0; vertical-align:-.28em; margin-inline:.04em}
+.ca code .a{display:inline-block; max-width:calc(100% - 6ch); overflow:hidden; text-overflow:ellipsis; vertical-align:top}
 .facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--rule); position:relative; z-index:1; background:var(--bg)}
 .fact{padding:22px 24px 24px; border-left:1px solid var(--rule)}
 .fact:first-child{border-left:0; padding-left:0}
@@ -221,6 +225,7 @@ input[type=range]::-moz-range-thumb{width:8px; height:8px; border-radius:50%; ba
 .verdict{min-height:66px}
 @media (max-width:1020px){ .bell-cols{grid-template-columns:repeat(2,minmax(0,1fr))} .bcol:nth-child(3){grid-column:1/-1; border-left:0; border-top:1px solid var(--rule)} }
 @media (max-width:640px){ .bell-cols{grid-template-columns:minmax(0,1fr)} .bcol{border-left:0; border-top:1px solid var(--rule)} .bcol:first-child{border-top:0} }
+@media (max-width:400px){ .bcol{padding:18px 14px} .seg button{padding:0 9px} .mark.qm span{transform:translateX(calc(-100% + 6px))} }
 
 /* ticker */
 .ticker{display:flex; align-items:center; gap:22px; height:36px; padding-inline:var(--gut); border-bottom:1px solid var(--rule); background:#08090b; font-size:12.5px; color:var(--ink3); white-space:nowrap; overflow:hidden}
@@ -310,7 +315,7 @@ footer{padding-block:56px 36px}
 </div>
 
 <header class="nav">
-  <a class="brand" href="#top"><img src="logo.svg" alt=""><span><b data-cfg="ticker">$PSI</b> Quantum Lab</span></a>
+  <a class="brand" href="#top"><img src="logo.svg" alt=""><span><b data-cfg="ticker">$PSI</b><span class="bn"> Quantum Lab</span></span></a>
   <nav aria-label="Sections">
     <a href="#interference">Experiments</a>
     <a href="#market">Market</a>
@@ -325,7 +330,7 @@ footer{padding-block:56px 36px}
 <section class="hero" id="top">
   <div class="hero-main wrap">
     <div class="hero-copy">
-      <span class="live"><i class="dot"></i>Lab online: 3 experiments running in your browser</span>
+      <span class="live"><i class="dot"></i><span>Lab online: 3 experiments running<span class="lv-x"> in your browser</span></span></span>
       <h1>Quantum mechanics, running live in your browser.</h1>
       <p class="lede"><span data-cfg="ticker">$PSI</span> Quantum Lab is a set of exact quantum simulations you operate yourself. Send electrons through a double slit, program a qubit, and run the test that proved entanglement is real.</p>
     </div>
@@ -402,7 +407,7 @@ footer{padding-block:56px 36px}
         <div class="drag">Drag to rotate</div>
       </div>
       <div class="qside">
-        <div><span class="ket" id="ket">|ψ⟩ = 1.000|0⟩ + 0|1⟩</span><span class="angles" id="qAngles">θ = 0.0°   φ = —</span></div>
+        <div><span class="ket" id="ket">|ψ⟩ = 1.000|0⟩ + 0.000|1⟩</span><span class="angles" id="qAngles">θ = 0.0°   φ = —</span></div>
         <div class="probs">
           <div class="prob"><span>P(0)</span><div class="bar"><i id="p0bar"></i></div><b id="p0">100.0%</b></div>
           <div class="prob one"><span>P(1)</span><div class="bar"><i id="p1bar"></i></div><b id="p1">0.0%</b></div>
@@ -465,7 +470,7 @@ footer{padding-block:56px 36px}
       </div>
       <div class="bcol">
         <h3>CHSH inequality test</h3>
-        <p>Alice switches between 0° and 45°, Bob between 22.5° and 67.5°, at random, for 4,000 pairs. Their four correlations combine into S. Any local hidden-variable theory gives <b>S ≤ 2</b>.</p>
+        <p>Alice switches between 0° and 45°, Bob between 22.5° and 67.5°, at random, for 4,000 pairs. Their four correlations combine into S. Any local hidden-variable theory gives <b>S&nbsp;≤&nbsp;2</b>.</p>
         <div><button class="btn sm" id="runBell">Run the test</button></div>
         <div class="meter">
           <div class="meter-track">
@@ -484,7 +489,7 @@ footer{padding-block:56px 36px}
     <div><dt>State</dt><dd>|Φ⁺⟩ = (|HH⟩ + |VV⟩)/√2</dd></div>
     <div><dt>Prediction</dt><dd>P(same) = cos²(a − b)</dd></div>
     <div><dt>Test</dt><dd>CHSH with 4,000 pairs</dd></div>
-    <div><dt>Bounds</dt><dd>Local S ≤ 2, quantum S ≤ 2√2</dd></div>
+    <div><dt>Bounds</dt><dd>Local S&nbsp;≤&nbsp;2, quantum S&nbsp;≤&nbsp;2√2</dd></div>
   </dl>
 </section>
 
@@ -641,7 +646,13 @@ $$('[data-buy]').forEach(a => {
   else { a.classList.add('soon'); a.setAttribute('aria-disabled', 'true'); a.textContent = a.dataset.soon || 'Soon'; }
 });
 $$('[data-social]').forEach(a => { const u = CFG[a.dataset.social]; if (u) a.href = u; else a.remove(); });
-$$('[data-ca]').forEach(el => { if (contract){ el.textContent = contract; el.title = contract; } });
+// The contract shows in full where it fits; on narrow screens it is cut in the middle so the start and the ending stay visible.
+$$('[data-ca]').forEach(el => {
+  if (!contract) return;
+  const a = document.createElement('span'), b = document.createElement('span');
+  a.className = 'a'; a.textContent = contract.slice(0, -6); b.className = 'b'; b.textContent = contract.slice(-6);
+  el.replaceChildren(a, b); el.title = contract;
+});
 $$('[data-copy]').forEach(btn => {
   if (!contract) return;
   btn.hidden = false;
@@ -970,7 +981,7 @@ function tick(now){
   function term(re, im, first){
     const zr = Math.abs(re) < 5e-4, zi = Math.abs(im) < 5e-4, f = x => Math.abs(x).toFixed(3);
     const sign = neg => neg ? (first ? '−' : ' − ') : (first ? '' : ' + ');
-    if (zr && zi) return sign(false) + '0';
+    if (zr && zi) return sign(false) + f(0);
     if (zi) return sign(re < 0) + f(re);
     if (zr) return sign(im < 0) + f(im) + 'i';
     return sign(false) + '(' + (re < 0 ? '−' : '') + f(re) + (im < 0 ? ' − ' : ' + ') + f(im) + 'i)';
@@ -1302,6 +1313,11 @@ function tick(now){
       ? 'Neither photon has a polarization until one is measured. Then both outcomes appear at once, correlated.'
       : "Each pair leaves the source carrying a hidden instruction that fixes in advance how each photon answers any polarizer. This is the model Einstein hoped for.";
     resetStats();
+    // A CHSH result belongs to the model that produced it: clear it (and stop any run) when the model changes.
+    chsh = null; dispA = angA; dispB = angB;
+    ui.run.disabled = false; ui.run.textContent = 'Run the test';
+    ui.fill.style.width = '0'; ui.fill.classList.remove('low');
+    ui.s.innerHTML = 'S = —'; ui.ev.innerHTML = ''; ui.verdict.innerHTML = '';
   });
   ui.run.addEventListener('click', () => {
     if (chsh) return;
@@ -1326,6 +1342,16 @@ function fmtPrice(p){
   let d = Math.round(p * Math.pow(10, z + 4));
   if (d >= 10000){ z -= 1; d = Math.round(p * Math.pow(10, z + 4)); }
   return '$0.0' + String(z).split('').map(c => SUBS[+c]).join('') + (String(d).slice(0, 4).replace(/0+$/, '') || '0');
+}
+// Puts a price in an element. Tiny prices get their zero count as a <sub> in the element's own font,
+// and the full decimal as a tooltip.
+function setPrice(el, p){
+  const s = fmtPrice(p), m = s.match(/^\$0\.0([₀-₉]+)(\d+)$/);
+  if (!m){ el.textContent = s; el.removeAttribute('title'); return; }
+  const z = [...m[1]].map(c => SUBS.indexOf(c)).join(''), sub = document.createElement('sub');
+  sub.className = 'z'; sub.textContent = z;
+  el.replaceChildren('$0.0', sub, m[2]);
+  el.title = '$' + num(p).toFixed(+z + 5).replace(/0+$/, '');
 }
 function fmtUsd(v){
   v = num(v); if (v == null) return '—';
@@ -1411,7 +1437,7 @@ async function pollMarket(){
         : 'Waiting for DexScreener to list the pair. This takes a few minutes after launch.';
       return;
     }
-    $('#tkPrice').textContent = fmtPrice(v.price);
+    setPrice($('#tkPrice'), v.price);
     setSigned($('#tkChg'), v.h24, fmtPct(v.h24));
     $('#tkCap').textContent = fmtUsd(v.cap);
     $('#tkVol').textContent = fmtUsd(v.vol);
@@ -1419,7 +1445,7 @@ async function pollMarket(){
   });
   onMarket(m => {
     const v = mkView(m);
-    $('#mkPrice').textContent = fmtPrice(v.price);
+    setPrice($('#mkPrice'), v.price);
     $('#mkCap').textContent = fmtUsd(v.cap);
     $('#mkVol').textContent = fmtUsd(v.vol);
     setSigned($('#mkH1'), v.h1, fmtPct(v.h1));
