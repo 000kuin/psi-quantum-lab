@@ -9,7 +9,7 @@ window.PSI_CONFIG = {
   // Paste your token's contract address (mint) from pump.fun here.
   // Once it's filled in, the "Buy" buttons link straight to your coin
   // and the contract box gets a Copy button.
-  contract: "",
+  contract: "4RVZn1eVXmDgvCt9cmBrvM9XUbvajVxcWzkRdz6zpump",
 
   // Optional. Leave "" to hide the button.
   xUrl: "https://x.com/psiquantumlab",
