@@ -94,6 +94,8 @@ h1{margin:22px 0 20px; font:300 clamp(42px,5vw,66px)/1.03 var(--display); letter
 .ca > span{flex:none; font-size:13px; color:var(--ink3)}
 .ca code{flex:1; min-width:0; font:13px/20px var(--mono); color:var(--ink2); white-space:nowrap; overflow:hidden}
 .z{font-size:.7em; line-height:0; vertical-align:-.28em; margin-inline:.04em}
+.z::after{content:attr(data-z)}
+.zh{display:inline !important; font-size:0 !important; letter-spacing:0 !important}   /* beats label rules like .kpis span */
 .ca code .a{display:inline-block; max-width:calc(100% - 6ch); overflow:hidden; text-overflow:ellipsis; vertical-align:top}
 .facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--rule); position:relative; z-index:1; background:var(--bg)}
 .fact{padding:22px 24px 24px; border-left:1px solid var(--rule)}
@@ -1343,15 +1345,18 @@ function fmtPrice(p){
   if (d >= 10000){ z -= 1; d = Math.round(p * Math.pow(10, z + 4)); }
   return '$0.0' + String(z).split('').map(c => SUBS[+c]).join('') + (String(d).slice(0, 4).replace(/0+$/, '') || '0');
 }
-// Puts a price in an element. Tiny prices get their zero count as a <sub> in the element's own font,
-// and the full decimal as a tooltip.
+// Puts a price in an element. Tiny prices show as $0.0₅7263, with the zero count drawn as a subscript
+// in the element's own font. The element's text stays the real decimal ($0.000007263): the extra zeros
+// are there at zero size and the subscript digit is CSS-only, so copying or a screen reader gets the true price.
 function setPrice(el, p){
   const s = fmtPrice(p), m = s.match(/^\$0\.0([₀-₉]+)(\d+)$/);
   if (!m){ el.textContent = s; el.removeAttribute('title'); return; }
-  const z = [...m[1]].map(c => SUBS.indexOf(c)).join(''), sub = document.createElement('sub');
-  sub.className = 'z'; sub.textContent = z;
-  el.replaceChildren('$0.0', sub, m[2]);
-  el.title = '$' + num(p).toFixed(+z + 5).replace(/0+$/, '');
+  const z = +[...m[1]].map(c => SUBS.indexOf(c)).join('');
+  const zeros = document.createElement('span'), sub = document.createElement('sub');
+  zeros.className = 'zh'; zeros.textContent = '0'.repeat(z - 1);
+  sub.className = 'z'; sub.dataset.z = z; sub.setAttribute('aria-hidden', 'true');
+  el.replaceChildren('$0.0', zeros, sub, m[2]);
+  el.title = el.textContent;
 }
 function fmtUsd(v){
   v = num(v); if (v == null) return '—';
